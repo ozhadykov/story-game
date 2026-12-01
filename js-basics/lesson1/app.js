@@ -1,70 +1,59 @@
-// const button = document.querySelectorAll(".button")
-// DO NOT TOUCH THIS CODE
+const damageButton = document.getElementById("damage-button");
+const healButton = document.getElementById("healing-button");
+const reviveButton = document.getElementById("revive-button");
 
-let damageButton = document.getElementById("damage-button")
-let healingButton = document.getElementById("healing-button")
-let reviveButton = document.getElementById("revive-button")
+const statsContainer = document.querySelector('.stats');
+const healthDisplay = document.querySelector(".health-container");
 
-let health = 100
+let health = 100;
+let feedbackTimeout = null;
 
-function noReviveBut () {
-    document.querySelector(".actions").innerHTML = `                
-        <button class="button" id="damage-button">
-            Кнопка урона
-        </button>
-        <button class="button" id="healing-button">
-            Кнопка лечения
-        </button>
-    `
-    damageButton = document.getElementById("damage-button")
-    healingButton = document.getElementById("healing-button")
+const updateHealth = (type) => {
 
-    damageButton.addEventListener(
-        "click",
-        () => {
-            if (health > 10) {
-                health -= 10
-                document.querySelector(".stats").innerHTML = health
-            }
-            else {
-                health = -99
-                document.querySelector(".stats").innerHTML = "You ded!"
-                document.querySelector(".actions").innerHTML = `                
-                    <button class="button" id="damage-button">
-                        Кнопка урона
-                    </button>
-                    <button class="button" id="healing-button">
-                        Кнопка лечения
-                    </button>
-                    <button class="button" id="revive-button">
-                        Кнопка возрождение
-                    </button>
-                `
-                damageButton = document.getElementById("damage-button")
-                healingButton = document.getElementById("healing-button")
-                reviveButton = document.getElementById("revive-button")
+  if (feedbackTimeout !== null) {
+    clearTimeout(feedbackTimeout);
+  }
 
-                reviveButton.addEventListener(
-                    "click",
-                    () => {
-                        health = 100
-                        document.querySelector(".stats").innerHTML = health
-                        noReviveBut()
-                    }
-                )
-            }
-        }
-    )
+  healthDisplay.innerHTML = health;
 
-    healingButton.addEventListener(
-        "click",
-        () => {
-            if (health < 91 && health > 0) {
-                health += 10
-                document.querySelector(".stats").innerHTML = health
-            }
-        }
-    )
-}
+  statsContainer.classList.remove("is-damage", "is-healing")
+  void statsContainer.offsetWidth
 
-noReviveBut()
+  if (type === "damage") {
+    statsContainer.classList.add("is-damage")
+  } else if (type === "healing") {
+    statsContainer.classList.add("is-healing")
+  }
+
+  feedbackTimeout = setTimeout(() => {
+    statsContainer.classList.remove("is-damage", "is-healing")
+    feedbackTimeout = null
+  }, 2000);
+
+  if (health <= 0) {
+    health = 0;
+    reviveButton.classList.add("visible");
+    healthDisplay.textContent = "You are dead!";
+  }
+};
+
+// listen for damage button click
+damageButton.addEventListener("click", () => {
+  if (health - 10 < 0) return;
+  health -= 10;
+  updateHealth("damage");
+});
+
+// listen for heal button click
+healButton.addEventListener("click", () => {
+  if (health + 10 > 100 || health === 0) return;
+  health += 10;
+  updateHealth("healing");
+});
+
+// listen for revive button click
+reviveButton.addEventListener("click", () => {
+  health = 100;
+  updateHealth();
+  reviveButton.classList.remove("visible");
+});

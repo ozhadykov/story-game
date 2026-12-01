@@ -1,29 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    <link rel="stylesheet" href="../../style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="../../style.css" />
+  </head>
+  <body>
     <main id="main">
-        <div id="game-card">
-            <div class="stats">100</div>
-            <div class="actions">
-                <button class="button" id="damage-button">
-                    Кнопка урона
-                </button>
-                <button class="button" id="healing-button">
-                    Кнопка лечения
-                </button>
-                <button class="button" id="revive-button">
-                    Кнопка возрождение
-                </button>
-            </div>
+      <div id="game-card">
+        <div class="heading">
+          <h1>Damage or Heal!</h1>
         </div>
+        <div class="stats">
+          <h2>Health: <span class="health-container">100</span></h2>
+        </div>
+        <div class="actions">
+          <button class="button" id="damage-button">Кнопка урона</button>
+          <button class="button" id="healing-button">Кнопка лечения</button>
+          <button class="button" id="revive-button">Кнопка возрождение</button>
+        </div>
+      </div>
     </main>
 
     <script src="app.js"></script>
-</body>
+  </body>
 </html>
