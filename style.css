@@ -36,6 +36,18 @@
     }
 }
 
+@keyframes damage-animation {
+    0% {
+        background-color: rgb(255, 196, 118);
+    }
+    50% {
+        background-color: rgb(255, 0, 0);
+    }
+    100% {
+        background-color: rgb(255, 196, 118);
+    }
+}
+
 html {
     height: 100%;
 }
@@ -115,6 +127,18 @@ body {
     color: rgb(110, 29, 121);
 
     animation: giga-child-animation 0.7s ease;
+}
+
+#revive-button {
+    display: none;
+}
+
+#revive-button.visible {
+    display: block;
+}
+
+.animated {
+    animation: damage-animation 0.5 ease;
 }
 
 .actions a.button:hover {
