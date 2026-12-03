@@ -49,16 +49,29 @@ body {
     gap: 8px;
 }
 
+.stats .hp-badge {
+    font-size: 18px;
+    display: none;
+}
+
 .stats.is-damage {
-    background-color: color-mix(in srgb, #fa5252 80%, transparent);
+    background-color: color-mix(in srgb, #fa5252 50%, transparent);
     border: 2px solid #fa5252;
     animation: damage-animation 0.7s ease;
+}
+
+.stats.is-damage .hp-badge {
+    display: inline-block;
+    color: #c92a2a;
+    animation: damage-badge-animation 1.5s ease forwards;
 }
 
 .stats.is-healing {
     background-color: color-mix(in srgb, #40c057 30%, transparent);
     border: 2px solid #40c057;
 }
+
+
 
 .stat-item {
     padding: 3px;
@@ -171,5 +184,16 @@ body {
     }
     100% {
         transform: translateX(0);
+    }
+}
+
+@keyframes damage-badge-animation {
+    0% {
+      transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-18px);
+        opacity: 0;
     }
 }
