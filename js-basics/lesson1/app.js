@@ -7,6 +7,7 @@ const healthDisplay = document.querySelector(".health-container");
 
 let health = 100;
 let feedbackTimeout = null;
+const FEEDBACK_TIMEOUT = 1000;
 
 const updateHealth = (type) => {
 
@@ -28,7 +29,7 @@ const updateHealth = (type) => {
   feedbackTimeout = setTimeout(() => {
     statsContainer.classList.remove("is-damage", "is-healing")
     feedbackTimeout = null
-  }, 2000);
+  }, FEEDBACK_TIMEOUT);
 
   if (health <= 0) {
     health = 0;
