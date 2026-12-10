@@ -35,6 +35,7 @@ html {
 
 body {
     height: 100%;
+    margin: 0px;
 
     background-image: url("js-basics/lesson1/bg.png");
     background-size: cover;
@@ -174,45 +175,7 @@ body {
     padding: 12px;
 }
 
-.form-group {
-    display: flex;
+.hero-form-item {
+    display: flex; 
     flex-direction: column;
-    gap: 4px;
-}
-
-.stats-row {
-    display: flex;
-    gap: 12px;
-}
-
-.stats-row .form-group {
-    flex: 1;
-}
-
-.checkbox-group {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    border: 2px solid rgb(81, 185, 211);
-    background: rgb(179, 229, 241);
-    padding: 8px;
-}
-
-.checkbox-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-#feedback {
-    display: none;
-    padding: 8px;
-    text-align: center;
-    background: rgb(255, 243, 176);
-    border: 2px solid rgb(189, 147, 93);
-    font-weight: bold;
-}
-
-#feedback.visible {
-    display: block;
 }
