@@ -17,31 +17,29 @@
                 <div class="hero-form-item" style="gap: 10px;">
                     <div class="hero-form-item">
                         <label for="name">Имя:</label>
-                        <input type="text" id="name" maxlength="20" placeholder="Пример: Омар">
+                        <input type="text" name="name" id="name" maxlength="20" placeholder="Пример: Омар">
                     </div>
 
                     <div class="hero-form-item" style="flex-direction: row; gap: 10px;">
                         <div class="hero-form-item" style="flex-grow: 1;">
                             <label for="health">Здоровье:</label>
-                            <input type="number" id="health" max="100" min="0" inputmode="numeric" placeholder="От 1 до 20">
+                            <input type="number" name="health" id="health" max="20" min="0" inputmode="numeric" placeholder="От 1 до 20">
                         </div>
 
                         <div class="hero-form-item" style="flex-grow: 1;">
                             <label for="power">Сила:</label>
-                            <input type="number" id="health" max="100" min="0" inputmode="numeric" placeholder="От 1 до 20">
+                            <input type="number" name="power" id="power" max="20" min="0" inputmode="numeric" placeholder="От 1 до 20">
                         </div>
                     </div>
                 </div>
 
-                <button type="submit">
-                    Создать героя!
-                </button>
+                <div class="actions">
+                    <button class="button" type="submit">
+                        Создать героя!
+                    </button>
+                    <a class="button" href="../static-v1/index.html">Играть в старую версию (v1)</a>
+                </div>
             </form>
-
-            <div class="actions">
-                <a class="button" href="create-hero.html">Создать героя</a>
-                <a class="button" href="../static-v1/index.html">Играть в старую версию (v1)</a>
-            </div>
         </div>
     </main>
 
