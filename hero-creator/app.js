@@ -35,6 +35,7 @@ heroForm.addEventListener('submit',
             name: formData.get("name"),
             health: Number(formData.get("health")),
             power: Number(formData.get("power")),
+            abilities: formData.get("abilities")
         }
 
         console.log(hero);

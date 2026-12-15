@@ -14,13 +14,13 @@
             </div>
             
             <form id="hero-form">
-                <div class="hero-form-item" style="gap: 10px;">
+                <div class="hero-form-group">
                     <div class="hero-form-item">
                         <label for="name">Имя:</label>
                         <input type="text" name="name" id="name" maxlength="20" placeholder="Пример: Омар">
                     </div>
 
-                    <div class="hero-form-item" style="flex-direction: row; gap: 10px;">
+                    <div class="hero-form-item-container">
                         <div class="hero-form-item" style="flex-grow: 1;">
                             <label for="health">Здоровье:</label>
                             <input type="number" name="health" id="health" max="20" min="0" inputmode="numeric" placeholder="От 1 до 20">
@@ -31,6 +31,29 @@
                             <input type="number" name="power" id="power" max="20" min="0" inputmode="numeric" placeholder="От 1 до 20">
                         </div>
                     </div>
+                </div>
+
+                <div class="hero-form-group">
+                    <fieldset class="hero-form-item">
+                        <legend>
+                            Способности
+                        </legend>
+
+                        <div class="hero-form-item-container">
+                            <input type="checkbox" name="abilities" id="fly">
+                            <label for="fly">Возможность летать</label>
+                        </div>
+
+                        <div class="hero-form-item-container">
+                            <input type="checkbox" name="abilities" id="jumping-low">
+                            <label for="jumping-low">Низко прыгать</label>
+                        </div>
+
+                        <div class="hero-form-item-container">
+                            <input type="checkbox" name="abilities" id="siting-high">
+                            <label for="siting-high">Высоко сидеть</label>
+                        </div>
+                    </fieldset>
                 </div>
 
                 <div class="actions">

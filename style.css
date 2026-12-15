@@ -1,3 +1,8 @@
+:root {
+    --base-gap: 8px;
+}
+
+/* #region base-styles */
 @keyframes giga-animation {
     0% {
         opacity: 0;
@@ -166,16 +171,30 @@ body {
     transition: transform 0.2s ease-in-out;
     transition: background-color 0.2s ease-in-out;
 }
+/* #endregion */
 
-/* Hero Creator Form */
+/* #region hero-creator-form */
 #hero-form {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 12px;
+    gap: var(--base-gap)
+}
+
+.hero-form-group {
+    display: flex; 
+    flex-direction: column;
+    padding: 0px 8px;
+    gap: var(--base-gap);
+}
+
+.hero-form-item-container {
+    display: flex; 
+    flex-direction: row;
+    gap: var(--base-gap);
 }
 
 .hero-form-item {
     display: flex; 
     flex-direction: column;
 }
+/* #endregion */
