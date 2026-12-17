@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Герой "Омар" — Новая глава</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <main id="main">
+        <div id="game-card">
+            <div class="heading">
+                <h1>Создай героя!</h1>
+            </div>
+            
+            <form id="hero-form">
+                <div class="hero-form-group">
+                    <div class="hero-form-item">
+                        <label for="name">Имя:</label>
+                        <input type="text" name="name" id="name" maxlength="20" placeholder="Пример: Омар">
+                    </div>
+
+                    <div class="hero-form-item-container">
+                        <div class="hero-form-item" style="flex-grow: 1;">
+                            <label for="health">Здоровье:</label>
+                            <input type="number" name="health" id="health" max="20" min="0" inputmode="numeric" placeholder="От 1 до 20">
+                        </div>
+
+                        <div class="hero-form-item" style="flex-grow: 1;">
+                            <label for="power">Сила:</label>
+                            <input type="number" name="power" id="power" max="20" min="0" inputmode="numeric" placeholder="От 1 до 20">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-form-group">
+                    <fieldset class="hero-form-item">
+                        <legend>
+                            Способности
+                        </legend>
+
+                        <div class="hero-form-item-container">
+                            <input type="checkbox" name="abilities" id="fly">
+                            <label for="fly">Возможность летать</label>
+                        </div>
+
+                        <div class="hero-form-item-container">
+                            <input type="checkbox" name="abilities" id="jumping-low">
+                            <label for="jumping-low">Низко прыгать</label>
+                        </div>
+
+                        <div class="hero-form-item-container">
+                            <input type="checkbox" name="abilities" id="siting-high">
+                            <label for="siting-high">Высоко сидеть</label>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <div class="actions">
+                    <button class="button" type="submit">
+                        Создать героя!
+                    </button>
+                    <a class="button" href="../static-v1/index.html">Играть в старую версию (v1)</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
