@@ -4,6 +4,8 @@ const nameInput = document.getElementById("name")
 
 const heroForm = document.getElementById("hero-form")
 
+const checkboxes = document.querySelectorAll('[name="abilities"]')
+
 const allowedInputs = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', null]
 
 for (const inputField of [healthInput, powerInput]) {
@@ -35,7 +37,12 @@ heroForm.addEventListener('submit',
             name: formData.get("name"),
             health: Number(formData.get("health")),
             power: Number(formData.get("power")),
-            abilities: formData.get("abilities")
+            abilities: []
+        }
+        for (const ability of checkboxes) {
+            if (ability.checked) {
+                hero.abilities.push(ability.value)
+            }
         }
 
         console.log(hero);
