@@ -45,5 +45,11 @@ heroForm.addEventListener('submit',
             }
         }
 
-        console.log(hero);
+        fetch("http://localhost:8000/story-game", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(hero)
+        })
     })
