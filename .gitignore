@@ -150,3 +150,7 @@ vite.config.ts.timestamp-*
 
 # ide
 .idea
+
+# pycache
+__pycache__/
+*.py[cod]
