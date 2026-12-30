@@ -154,3 +154,6 @@ vite.config.ts.timestamp-*
 # pycache
 __pycache__/
 *.py[cod]
+
+# Python virtual enviroment
+.venv
